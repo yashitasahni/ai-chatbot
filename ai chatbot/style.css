@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #a18cd1, #5fc3e4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Chat container */
+.chat-container {
+    width: 100%;
+    max-width: 900px;       /* bigger width */
+    height: 90vh;           /* taller box */
+    margin: auto;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);  /* nice shadow */
+    backdrop-filter: blur(6px);              /* frosted look */
+}
+
+/* User message box */
+.user-chat-box {
+    width: 65%;
+    align-self: flex-end;
+}
+
+.user-chat-area {
+    width: 100%;
+    padding: 15px;
+    background-color: #ff6f91;
+    color: white;
+    border-radius: 12px 12px 0 12px;
+    animation: fadeInRight 0.3s ease-in-out;
+    word-wrap: break-word;
+}
+
+/* AI message box */
+.ai-chat-box {
+    width: 65%;
+    align-self: flex-start;
+}
+
+.ai-chat-area {
+    width: 100%;
+    padding: 15px;
+    background-color: #6a5acd;
+    color: white;
+    border-radius: 12px 12px 12px 0;
+    animation: fadeInLeft 0.3s ease-in-out;
+    word-wrap: break-word;
+}
+
+/* Image inside chat bubble */
+.user-chat-area img,
+.ai-chat-area img {
+    max-width: 100%;     /* prevent overflow */
+    height: auto;
+    margin-top: 8px;
+    border-radius: 8px;
+}
+
+/* Animations */
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Prompt area */
+.prompt-area {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(0,0,0,0.8);
+    padding: 12px;
+    border-radius: 12px;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.prompt-area input {
+    flex: 1;
+    height: 45px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #5fc3e4;
+    color: black;
+    font-size: 15px;
+}
+
+.prompt-area button {
+    padding: 12px 22px;
+    border: none;
+    background-color: #6a5acd;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.prompt-area button:hover {
+    background-color: #5548c8;
+}
+
+/* Image preview before send */
+.choose {
+    width: 80px;     /* bigger thumbnail */
+    height: auto;
+    border-radius: 8px;
+    margin-top: 6px;
+    border: 2px solid #fff;
+}
+/* Make chat container bigger */
+.chat-container {
+    width: 100%;
+    max-width: 900px;
+    height: 90vh; /* increase from 80vh to 90vh */
+    margin: auto;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+}
+
+/* Make user and AI bubbles handle images + text better */
+.user-chat-area, .ai-chat-area {
+    display: flex;
+    flex-direction: column;  /* Stack image and text */
+    gap: 8px; /* spacing between image and text */
+}
+
+.user-chat-area img,
+.ai-chat-area img {
+    max-width: 100%;  /* prevent image overflow */
+    border-radius: 10px;
+}
